@@ -427,15 +427,15 @@
       color: var(--muted);
     }
 
-    /* Selector visual de Bloques (4 fichas) */
+    /* Selector visual de Bloques (5 fichas: Todos + Bloques I a IV) */
     .block-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0.32rem;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.26rem;
     }
     .blk-btn {
       height: clamp(2.3rem, 5.6vh, 3.2rem);
-      padding: 0.2rem 0.25rem;
+      padding: 0.18rem 0.15rem;
       border-radius: var(--r-sm);
       border: 1.5px solid var(--border);
       background: var(--subtle);
@@ -444,18 +444,21 @@
       align-items: center;
       justify-content: center;
       gap: 0.08rem;
+      min-width: 0;
       transition: all 0.14s;
     }
     .blk-btn .blk-name {
-      font-size: clamp(0.7rem, 1.55vh, 0.82rem);
+      font-size: clamp(0.64rem, 1.45vh, 0.78rem);
       font-weight: 800;
       line-height: 1.1;
+      white-space: nowrap;
     }
     .blk-btn .blk-rng {
-      font-size: 0.62rem;
+      font-size: clamp(0.56rem, 1.25vh, 0.63rem);
       font-weight: 600;
       color: var(--muted);
       line-height: 1.1;
+      white-space: nowrap;
     }
     .blk-btn.active {
       background: var(--brand);
@@ -1263,7 +1266,7 @@
         <div class="brand-icon">SMS</div>
         <div class="brand-txt">
           <div class="brand-title">Oposición SMS</div>
-          <div id="hdr-sub" class="brand-sub">3.385 preguntas · Temas 5–31</div>
+          <div id="hdr-sub" class="brand-sub">3.685 preguntas · Temas 1–31</div>
         </div>
       </div>
       <div class="icon-actions">
@@ -1283,7 +1286,7 @@
         </div>
         <div class="dash-grid">
           <div class="dash-cell">
-            <div id="st-bank" class="dash-val" style="color:var(--brand);">3385</div>
+            <div id="st-bank" class="dash-val" style="color:var(--brand);">3685</div>
             <div class="dash-lbl">Banco</div>
           </div>
           <div class="dash-cell">
@@ -1340,7 +1343,7 @@
       <div class="cfg-card">
         <div class="cfg-head">
           <span class="cfg-title">Test a medida</span>
-          <span id="avail-pill" class="avail-pill">3385 disponibles</span>
+          <span id="avail-pill" class="avail-pill">3685 disponibles</span>
         </div>
 
         <div class="field-block">
@@ -1348,18 +1351,22 @@
           <div class="block-grid" id="grp-block">
             <button type="button" class="blk-btn active" data-block="all">
               <span class="blk-name">Todos</span>
-              <span class="blk-rng">T5–T31</span>
+              <span class="blk-rng">T1–T31</span>
+            </button>
+            <button type="button" class="blk-btn" data-block="I">
+              <span class="blk-name">Bloq. I</span>
+              <span class="blk-rng">T1–T4</span>
             </button>
             <button type="button" class="blk-btn" data-block="II">
-              <span class="blk-name">Bloque II</span>
+              <span class="blk-name">Bloq. II</span>
               <span class="blk-rng">T5–T9</span>
             </button>
             <button type="button" class="blk-btn" data-block="III">
-              <span class="blk-name">Bloque III</span>
+              <span class="blk-name">Bloq. III</span>
               <span class="blk-rng">T10–T21</span>
             </button>
             <button type="button" class="blk-btn" data-block="IV">
-              <span class="blk-name">Bloque IV</span>
+              <span class="blk-name">Bloq. IV</span>
               <span class="blk-rng">T22–T31</span>
             </button>
           </div>
@@ -1416,7 +1423,7 @@
 
     <div class="bottom-cta">
       <button id="btn-start" type="button" class="btn-start">
-        Comenzar Test (20 de 3385) →
+        Comenzar Test (20 de 3685) →
       </button>
     </div>
   </section>
@@ -1619,7 +1626,7 @@
   <div id="sheet-json" class="backdrop hidden">
     <div class="sheet">
       <div class="sheet-head">
-        <div class="sheet-title">Banco JSON (<span id="json-cnt">3385</span> preg.)</div>
+        <div class="sheet-title">Banco JSON (<span id="json-cnt">3685</span> preg.)</div>
         <button type="button" class="icon-btn" onclick="closeSheets()">✕</button>
       </div>
       <div style="display:flex; flex-wrap:wrap; gap:6px;">
@@ -1651,6 +1658,10 @@
   <script src="temario.js"></script>
   <script>
     const TOPICS = {
+      1:  { block: 'I',   name: 'T1. Acceso electrónico (Ley 11/2007)' },
+      2:  { block: 'I',   name: 'T2. Protección de datos (RGPD, LOPDGDD)' },
+      3:  { block: 'I',   name: 'T3. Historia Clínica Electrónica y estándares' },
+      4:  { block: 'I',   name: 'T4. Interoperabilidad sanitaria y mensajería' },
       5:  { block: 'II',  name: 'T5. Informática básica y arquitectura' },
       6:  { block: 'II',  name: 'T6. Periféricos y almacenamiento' },
       7:  { block: 'II',  name: 'T7. Estructuras, ficheros y algoritmos' },
@@ -1903,7 +1914,7 @@
 
     function renderHome() {
       const baseLen = buildBaseBank().length;
-      document.getElementById('hdr-sub').textContent = `${bank.length.toLocaleString('es-ES')} preguntas · Temas 5–31`;
+      document.getElementById('hdr-sub').textContent = `${bank.length.toLocaleString('es-ES')} preguntas · Temas 1–31`;
       document.getElementById('st-bank').textContent = bank.length;
       document.getElementById('json-cnt').textContent = bank.length;
       document.getElementById('btn-restore-base').textContent = `Restaurar ${baseLen}`;
@@ -2121,7 +2132,7 @@
     }
 
     // ==================== LECTOR DE TEMARIO Y ENLACE CON PREGUNTAS ====================
-    let tmState = { tema: 5, secIdx: null, blockIdx: null, terms: [], fromQuestion: null };
+    let tmState = { tema: 1, secIdx: null, blockIdx: null, terms: [], fromQuestion: null };
 
     const TM_STOP = new Set([
       'de','la','el','en','y','a','los','las','del','al','un','una','unos','unas','que','por','para','con','sin','sobre',
@@ -2162,10 +2173,10 @@
 
     function findBestTemarioMatch(q) {
       const tm = window.SMS_TEMARIO;
-      if (!tm) return [q.t || 5, 0, 0];
-      const tKey = String(q.t || 5);
+      if (!tm) return [q.t || 1, 0, 0];
+      const tKey = String(q.t || 1);
       const temaObj = tm[tKey];
-      if (!temaObj || !temaObj.s || !temaObj.s.length) return [5, 0, 0];
+      if (!temaObj || !temaObj.s || !temaObj.s.length) return [1, 0, 0];
       const terms = extractKeyTerms(q);
       let best = { sc: -1, si: 0, bi: 0 };
       const tmp = document.createElement('div');
@@ -2398,9 +2409,11 @@
       let t = defaultTema;
       if (!t) {
         if (cfg.topic !== 'all') t = Number(cfg.topic);
+        else if (cfg.block === 'I') t = 1;
+        else if (cfg.block === 'II') t = 5;
         else if (cfg.block === 'III') t = 10;
         else if (cfg.block === 'IV') t = 22;
-        else t = 5;
+        else t = 1;
       }
       closeSheets();
       tmState = { tema: t, secIdx: 0, blockIdx: null, terms: [], fromQuestion: null };
