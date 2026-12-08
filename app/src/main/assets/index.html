@@ -430,7 +430,7 @@
     /* Selector visual de Bloques (5 fichas: Todos + Bloques I a IV) */
     .block-grid {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(6, 1fr);
       gap: 0.26rem;
     }
     .blk-btn {
@@ -1266,7 +1266,7 @@
         <div class="brand-icon">SMS</div>
         <div class="brand-txt">
           <div class="brand-title">Oposición SMS</div>
-          <div id="hdr-sub" class="brand-sub">3.685 preguntas · Temas 1–31</div>
+          <div id="hdr-sub" class="brand-sub">4.485 preguntas · General (G1–G8) + Específica (T1–T31)</div>
         </div>
       </div>
       <div class="icon-actions">
@@ -1286,7 +1286,7 @@
         </div>
         <div class="dash-grid">
           <div class="dash-cell">
-            <div id="st-bank" class="dash-val" style="color:var(--brand);">3685</div>
+            <div id="st-bank" class="dash-val" style="color:var(--brand);">4485</div>
             <div class="dash-lbl">Banco</div>
           </div>
           <div class="dash-cell">
@@ -1343,7 +1343,7 @@
       <div class="cfg-card">
         <div class="cfg-head">
           <span class="cfg-title">Test a medida</span>
-          <span id="avail-pill" class="avail-pill">3685 disponibles</span>
+          <span id="avail-pill" class="avail-pill">4485 disponibles</span>
         </div>
 
         <div class="field-block">
@@ -1351,7 +1351,11 @@
           <div class="block-grid" id="grp-block">
             <button type="button" class="blk-btn active" data-block="all">
               <span class="blk-name">Todos</span>
-              <span class="blk-rng">T1–T31</span>
+              <span class="blk-rng">G+Esp</span>
+            </button>
+            <button type="button" class="blk-btn" data-block="G">
+              <span class="blk-name">General</span>
+              <span class="blk-rng">G1–G8</span>
             </button>
             <button type="button" class="blk-btn" data-block="I">
               <span class="blk-name">Bloq. I</span>
@@ -1423,7 +1427,7 @@
 
     <div class="bottom-cta">
       <button id="btn-start" type="button" class="btn-start">
-        Comenzar Test (20 de 3685) →
+        Comenzar Test (20 de 4485) →
       </button>
     </div>
   </section>
@@ -1626,7 +1630,7 @@
   <div id="sheet-json" class="backdrop hidden">
     <div class="sheet">
       <div class="sheet-head">
-        <div class="sheet-title">Banco JSON (<span id="json-cnt">3685</span> preg.)</div>
+        <div class="sheet-title">Banco JSON (<span id="json-cnt">4485</span> preg.)</div>
         <button type="button" class="icon-btn" onclick="closeSheets()">✕</button>
       </div>
       <div style="display:flex; flex-wrap:wrap; gap:6px;">
@@ -1688,7 +1692,15 @@
       28: { block: 'IV',  name: 'T28. Modelo OSI y protocolos TCP/IP' },
       29: { block: 'IV',  name: 'T29. Internet, DNS, FTP, HTTP y TLS' },
       30: { block: 'IV',  name: 'T30. Seguridad redes, firewall y VPN' },
-      31: { block: 'IV',  name: 'T31. Redes locales y dispositivos' }
+      31: { block: 'IV',  name: 'T31. Redes locales y dispositivos' },
+      101: { block: 'G',  name: 'G1. CE 1978, Estatuto RM y UE' },
+      102: { block: 'G',  name: 'G2. Ley General Sanidad, Salud RM y SMS' },
+      103: { block: 'G',  name: 'G3. Estatuto Marco, Ley 5/2001 y TREBEP' },
+      104: { block: 'G',  name: 'G4. Ley 39/2015 (Derechos y e-Admin)' },
+      105: { block: 'G',  name: 'G5. Ley 40/2015 (Sede, Firma y Resp. Patr.)' },
+      106: { block: 'G',  name: 'G6. Prevención Riesgos Laborales e Incendios' },
+      107: { block: 'G',  name: 'G7. Protección de Datos (RGPD y LOPDGDD)' },
+      108: { block: 'G',  name: 'G8. Transparencia RM e Igualdad' }
     };
 
     const KEYS = {
@@ -1892,7 +1904,7 @@
         if (cfg.onlyFailed && !failedIds.has(q.id)) return false;
         return true;
       }).length;
-      const blkText = cfg.block === 'all' ? 'Todos los temas' : `Todos los del Bloque ${cfg.block}`;
+      const blkText = cfg.block === 'all' ? 'Todos los temas' : (cfg.block === 'G' ? 'Todos los de Parte General' : `Todos los del Bloque ${cfg.block}`);
       sel.innerHTML = `<option value="all">${blkText} (${blockTotal})</option>`;
 
       Object.keys(TOPICS).map(Number).sort((a, b) => a - b).forEach(tNum => {
@@ -1914,7 +1926,7 @@
 
     function renderHome() {
       const baseLen = buildBaseBank().length;
-      document.getElementById('hdr-sub').textContent = `${bank.length.toLocaleString('es-ES')} preguntas · Temas 1–31`;
+      document.getElementById('hdr-sub').textContent = `${bank.length.toLocaleString('es-ES')} preguntas · General (G1–G8) + Específica (T1–T31)`;
       document.getElementById('st-bank').textContent = bank.length;
       document.getElementById('json-cnt').textContent = bank.length;
       document.getElementById('btn-restore-base').textContent = `Restaurar ${baseLen}`;
@@ -2007,8 +2019,8 @@
       let label = customLabel;
       if (!label) {
         if (cfg.onlyFailed) label = 'Repaso falladas';
-        else if (cfg.topic !== 'all') label = `Tema ${cfg.topic}`;
-        else if (cfg.block !== 'all') label = `Bloque ${cfg.block}`;
+        else if (cfg.topic !== 'all') label = Number(cfg.topic) >= 101 ? `General T${Number(cfg.topic) - 100}` : `Tema ${cfg.topic}`;
+        else if (cfg.block !== 'all') label = cfg.block === 'G' ? 'Parte General' : `Bloque ${cfg.block}`;
         else label = 'Simulacro general';
         if (cfg.onlyKey) label += ' ★';
       }
@@ -2070,7 +2082,7 @@
       const letters = ['A', 'B', 'C', 'D'];
       const answered = q.selected !== null;
 
-      document.getElementById('q-blk').textContent = `Bloque ${meta.block}`;
+      document.getElementById('q-blk').textContent = meta.block === 'G' ? 'General' : `Bloque ${meta.block}`;
       document.getElementById('q-key').classList.toggle('hidden', !q.clave);
       document.getElementById('q-topic').textContent = meta.name;
       document.getElementById('q-text').textContent = `${session.idx + 1}. ${q.q}`;
@@ -2409,6 +2421,7 @@
       let t = defaultTema;
       if (!t) {
         if (cfg.topic !== 'all') t = Number(cfg.topic);
+        else if (cfg.block === 'G') t = 101;
         else if (cfg.block === 'I') t = 1;
         else if (cfg.block === 'II') t = 5;
         else if (cfg.block === 'III') t = 10;
